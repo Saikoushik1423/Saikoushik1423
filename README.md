@@ -164,6 +164,32 @@ Participating in an industry-oriented VLSI design internship focused on the comp
 
 </div>
 
+### 🔷 AXI4-Lite Crossbar Interconnect
+
+**Parameterized AXI4-Lite crossbar with a layered UVM-style verification environment**
+
+<div align="center">
+
+![SystemVerilog](https://img.shields.io/badge/SystemVerilog-89455-00599C?style=flat-square)
+![Python](https://img.shields.io/badge/Python-44849-3776AB?style=flat-square)
+![Stars](https://img.shields.io/github/stars/Saikoushik1423/axi4-uvm-interconnect?style=flat-square)
+
+</div>
+
+A configurable AXI4-Lite crossbar (default 2 masters × 3 slaves, re-elaborated as 3×4) built around a two-pass round-robin arbiter, base/mask address decode, and an internal DECERR responder for unmapped addresses. Because AXI4-Lite carries no transaction IDs, per-master order queues and per-slave owner queues enforce in-order responses; deadlock freedom follows from a global arrival-time ordering argument documented in the repo.
+
+**Key Features:**
+- 10/10 tests passing on both 2×3 and 3×4 elaborations
+- 100% functional coverage — 42/42 bins (2×3), 52/52 bins (3×4)
+- 2,040 scoreboard checks across the regression
+- Injected routing bug caught by 7/10 tests: 420 routing, 179 response, 73 data errors
+
+**Technologies:** `SystemVerilog` `UVM` `Cocotb` `Verilog` `AXI4-Lite` `Verification` `Coverage`
+
+[View Project →](https://github.com/Saikoushik1423/axi4-uvm-interconnect)
+
+---
+
 ### 🔷 UVM Register Abstraction Layer
 
 **APB3 CSR block with full register abstraction layer**
@@ -352,9 +378,52 @@ Block-RAM memory subsystem through the open-source iCE40 flow (Yosys, nextpnr, i
 
 ### 🔷 Standard Cell Characterization
 
-**INV/NAND2/NOR2/DFF characterized on sky130**
+**INV/NAND2/NOR2/DFF characterized on sky130 into Liberty timing models**
 
 <div align="center">
 
 ![Python](https://img.shields.io/badge/Python-32051-3776AB?style=flat-square)
-![Stars](https://img.shields.io/github/stars/Saikoushik1423/standard
+![Makefile](https://img.shields.io/badge/Makefile-833-427819?style=flat-square)
+![Stars](https://img.shields.io/github/stars/Saikoushik1423/standard-cell-characterization?style=flat-square)
+
+</div>
+
+Characterization of a small cell library — INV, NAND2, NOR2 and a positive-edge DFF — into a **Liberty (.lib) file per PVT corner** that a synthesis or STA tool can read directly. Delay and transition are swept across four input slews and four output loads at three corners, varying process *and* voltage *and* temperature together.
+
+**Key Features:**
+- 288 measured SPICE points, 21/21 validation checks passing
+- 3 `.lib` files, 24 NLDM tables each, all 4×4 and brace-balanced
+- DFF setup 12.5 / 15.0 / 25.0 ps and hold −12.5 / −10.0 / 0.0 ps across ff/tt/ss
+- Inverter noise margins positive at all corners; butterfly SNM 0.593 – 0.753 V
+
+**Technologies:** `Python` `ngspice` `sky130` `Liberty` `NLDM` `STA` `Characterization`
+
+[View Project →](https://github.com/Saikoushik1423/standard-cell-characterization)
+
+---
+
+### 🔷 CMOS Inverter — sky130 Full Custom Flow
+
+**Schematic → simulation → layout → DRC → LVS on the SkyWater 130 nm PDK**
+
+<div align="center">
+
+![Python](https://img.shields.io/badge/Python-24333-3776AB?style=flat-square)
+![Shell](https://img.shields.io/badge/Shell-3837-89E051?style=flat-square)
+![Stars](https://img.shields.io/github/stars/Saikoushik1423/cmos-inverter-sky130-flow?style=flat-square)
+
+</div>
+
+A complete full-custom flow for a CMOS inverter on sky130A, taken from schematic through SPICE characterization to a GDS layout signed off against the PDK's **own** `sky130A_mr.drc` and `sky130.lvs` rule decks — not a hand-written subset — so "DRC clean" and "LVS match" mean what they mean in industry.
+
+**Key Features:**
+- DRC: **0 violations** against the official sky130A deck
+- LVS: **"Congratulations! Netlists match."** — 2/2 devices, 4/4 nets, 4/4 pins
+- 5 PVT corners, switching threshold VM 0.699 – 1.028 V, noise margins positive throughout
+- Negative controls prove the checks work: DRC flags an illegal layout, LVS flags a shorted output
+
+**Technologies:** `sky130` `ngspice` `KLayout` `DRC` `LVS` `Python` `Physical Design`
+
+[View Project →](https://github.com/Saikoushik1423/cmos-inverter-sky130-flow)
+
+---
